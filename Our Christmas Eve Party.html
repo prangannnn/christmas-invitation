@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Christmas Eve Party</title>
+<meta name="claude:search" content="A festive Christmas Eve party invitation with fairy lights, falling snow, a jingle music button and a playful RSVP where guests type their name and celebrate.">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#8f0d1e;--card:#fffaf7;--red:#b5122b;--ink:#3b0a10;--gold:#ffd66b;--green:#14573a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#3d050d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#3d050d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:500 1.05rem/1.55 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:34rem;margin:auto;padding:0 1rem 6rem}
+h1,h2{font-family:'Mountains of Christmas',Georgia,cursive;line-height:1.05;margin:.3em 0}
+h1{font-size:clamp(3rem,14vw,5rem)}h2{font-size:2.1rem}
+.lights{display:flex;justify-content:space-around;border-top:2px solid var(--green);margin-top:.5rem}
+.lights i{width:.8rem;height:1.2rem;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 3px currentColor;color:var(--gold);animation:tw 1.4s infinite alternate}
+.lights i:nth-child(3n){background:#fff;color:#fff;animation-delay:.5s}.lights i:nth-child(3n+1){background:#ff5a67;color:#ff5a67;animation-delay:.9s}
+@keyframes tw{to{opacity:.35}}
+section{background:var(--card);color:var(--ink);border-radius:1.5rem;padding:1.4rem 1rem;margin:1.4rem 0;border:6px dashed var(--red)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.names span{background:var(--red);color:#fff;border-radius:2rem;padding:.55rem;font-weight:800}
+.names span:nth-child(4n+2),.names span:nth-child(4n+3){background:#fff;color:var(--red);box-shadow:inset 0 0 0 3px var(--red)}
+.dress{display:grid;grid-template-columns:1fr 1fr;border:4px solid var(--gold);border-radius:1.5rem;overflow:hidden;font:700 clamp(2.6rem,13vw,4.5rem)/1 'Mountains of Christmas',serif}
+.dress b{padding:1.2rem 0;background:#d4142f;color:#fff}.dress b+b{background:#fff;color:#d4142f}
+.photo{background:#fff;padding:.7rem .7rem 1rem;color:var(--ink);transform:rotate(-2deg);border-radius:.4rem;margin:2rem 0}
+.photo img{width:100%;display:block}.photo div{aspect-ratio:4/3;display:grid;place-content:center;background:#f6dfe2;font-size:3rem}
+input{width:100%;padding:.8rem;border:3px solid var(--green);border-radius:2rem;font:inherit;text-align:center;background:#fff;color:#222}
+button{font:800 1.1rem Nunito,system-ui,sans-serif;border:0;border-radius:3rem;padding:.9rem 1.5rem;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold)}
+#yes{background:var(--red);color:#fff;margin:1rem 0;animation:bounce 1.2s infinite;box-shadow:0 6px 0 var(--green)}
+@keyframes bounce{50%{transform:scale(1.07)}}
+#area{position:relative;height:7rem}
+#no{position:absolute;left:50%;top:1rem;translate:-50%;background:#ddd;color:#555;font-size:.9rem;transition:left .2s,top .2s;touch-action:none}
+#msg{font:700 1.8rem/1.2 'Mountains of Christmas',serif;color:var(--red)}
+#music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--gold);color:#3b0a10;z-index:3}
+.fall{position:fixed;top:-3rem;pointer-events:none;z-index:2;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1>Christmas Eve is ours! 🎄</h1>
+<p>Come over for cosy chaos, carols, presents and all our favourite people. It won’t feel like Christmas until we’re all in one room.</p>
+<div class="photo" id="photo">
+    <img src="images/friends.jpeg" alt="Our group photo">
+</div>
+<section>
+<h2>When &amp; where</h2>
+<p><b>📅 Thursday, 24th December 2026</b><br>🕖 9:00 PM onwards<br>🏠 Vision Ace, E Wing, 13th Floor, Flat 1305</p>
+</section>
+<section>
+<h2>The Christmas crew ✨</h2>
+<div class="names"><span>🎅 Prangan</span><span>⭐ Mangalya</span><span>🎁 Tanishi</span><span>❄️ Akshara</span><span>🔔 Ragini</span><span>🦌 Adishree</span></div>
+</section>
+<h2>Dress code: RED or WHITE ❤️🤍</h2>
+<div class="dress"><b>RED</b><b>WHITE</b></div>
+<section>
+<h2>Are you coming? 🎅</h2>
+<div id="form">
+<input id="name" maxlength="30" placeholder="Type your name" aria-label="Your name">
+<button id="yes">🎄 YES, count me in!</button>
+<div id="area"><button id="no" tabindex="-1" aria-disabled="true">No 🙈</button></div>
+</div>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<button id="music">🎵 Play Jingle Bells</button>
+<script>
+const $=id=>document.getElementById(id);
+// Put your group photo here (a data: URI, or a file name such as "us.jpg" if you host it yourself)
+const PHOTO="";
+if(PHOTO)$('photo').innerHTML='<img alt="All of us together" src="'+PHOTO+'">Us ❤️';
+
+function drop(set,secs){const s=document.createElement('span');s.className='fall';s.textContent=set[Math.random()*set.length|0];s.style.left=Math.random()*95+'vw';s.style.fontSize=.8+Math.random()*1.2+'rem';s.style.animationDuration=secs+Math.random()*3+'s';document.body.append(s);s.onanimationend=()=>s.remove()}
+setInterval(()=>drop(['❄','❅','•'],6),350);
+
+// Jingle Bells (public domain), played by the browser itself
+const F={C:262,D:294,E:330,F:349,G:392};
+const tune="E E E2 E E E2 E G C D E4 F F F F F E E E E D D E D2 G2 E E E2 E E E2 E G C D E4 F F F F F E E E G G F D C4".split(' ');
+let ac,timer,on=false;
+function play(){let t=ac.currentTime+.1;for(const n of tune){const d=(+n[1]||1)*.24,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=F[n[0]]*2;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d}timer=setTimeout(play,(t-ac.currentTime+.8)*1000)}
+function music(start){if(start===on)return;on=start;if(on){ac=new(window.AudioContext||window.webkitAudioContext)();play()}else{clearTimeout(timer);ac.close()}$('music').textContent=on?'🔇 Stop music':'🎵 Play Jingle Bells'}
+$('music').onclick=()=>music(!on);
+
+function flee(e){e.preventDefault();const a=$('area'),n=$('no');n.style.left=20+Math.random()*60+'%';n.style.top=Math.random()*(a.clientHeight-n.offsetHeight)+'px'}
+['pointerenter','pointerdown','click'].forEach(v=>$('no').addEventListener(v,flee));
+
+$('yes').onclick=()=>{const name=$('name').value.trim();
+if(!name){$('msg').textContent='Tell us your name first! 🎅';$('name').focus();return}
+$('form').hidden=true;
+$('msg').textContent='YAY, '+name+'! Christmas wouldn’t be the same without you! 🎄❤️';
+const p=document.createElement('p');p.textContent='Screenshot this and send it to the group so we know you’re coming!';$('msg').after(p);
+for(let i=0;i<90;i++)setTimeout(()=>drop(['🎉','🎄','🎁','❤️','🤍','⭐'],2),i*25);
+music(true)};
+$('name').onkeydown=e=>{if(e.key==='Enter')$('yes').click()};
+</script>
+</body>
+</html>
